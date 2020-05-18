@@ -89,10 +89,10 @@ $ apt-get update && \
 
 ## Step 3: Configure Apache and mod_jk
 
-1.	Place the attached jk.conf file to /etc/apache2/mods-available directory:
-2.	Place the attached workers.properties file to /etc/apache2/mods-available/workers.properties directory:
+1.	Place the attached **jk.conf** file to /etc/apache2/mods-available directory:
+2.	Place the attached **workers.properties** file to /etc/apache2/mods-available/workers.properties directory:
 Edit this property worker.router.host=192.0.1.6 in the file to IP address of the Tomcat server
-3.	Place the attached 000-default.conf file to /etc/apache2/sites-enabled/000-default.conf directory:
+3.	Place the attached **000-default.conf** file to /etc/apache2/sites-enabled/000-default.conf directory:
  
 Restart apache webserver:
 
