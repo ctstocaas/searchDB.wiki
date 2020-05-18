@@ -64,34 +64,28 @@ Now the DB is ready to be used by the application. Make a note of MySQL server I
 
 ### Install apache on Ubuntu v16.04:
 
+```
 $ apt-get update && \
-
-    apt-get install -yq \
-
-        apache2 && \
-
-    apt-get clean && \
-
-    rm -rf /var/lib/apt/lists/*
-
+  apt-get install -yq \
+  apache2 && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
+```
 Enable the service to auto start at system reboot:
 
-	$ sudo systemctl enable apache2
+`$ sudo systemctl enable apache2`
 
 ## Step 2: Install Tomcat connector (mod_jk)
 
 ### Install mod_jk Tomcat connector on Ubuntu v16.04:
 
+```
 $ apt-get update && \
-
-    apt-get install -yq \
-
-    libapache2-mod-jk && \
-
-    apt-get clean && \
-
-    rm -rf /var/lib/apt/lists/*
-
+  apt-get install -yq \
+  libapache2-mod-jk && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
+```
 
 ## Step 3: Configure Apache and mod_jk
 
@@ -102,11 +96,11 @@ Edit this property worker.router.host=192.0.1.6 in the file to IP address of the
  
 Restart apache webserver:
 
-	$ sudo systemctl restart apache2
+`$ sudo systemctl restart apache2`
 
 Verify whether its started successfully:
 
-	$ sudo systemctl status apache2
+`$ sudo systemctl status apache2`
 
  
 # Tomcat Installation
@@ -145,10 +139,10 @@ Use curl to download the link that you copied from the Tomcat website:
 
 We will install Tomcat to the /opt/tomcat directory. Create the directory, then extract the archive to it with these commands:
 
-`$ sudo mkdir /opt/tomcat`
-
-`$ sudo tar xzvf apache-tomcat-8*tar.gz -C /opt/tomcat --strip-components=1`
-
+```
+$ sudo mkdir /opt/tomcat`
+$ sudo tar xzvf apache-tomcat-8*tar.gz -C /opt/tomcat --strip-components=1
+```
 Next, we can set up the proper user permissions for our installation.
 ## Step 4: Update Permissions
 The tomcat user that we set up needs to have access to the Tomcat installation. We’ll set that up now.
@@ -221,7 +215,7 @@ WantedBy=multi-user.target
 When you are finished, save and close the file.
 Next, reload the systemd daemon so that it knows about our service file:
 
-$`sudo systemctl daemon-reload`
+`$ sudo systemctl daemon-reload`
 
 Start the Tomcat service by typing:
 
