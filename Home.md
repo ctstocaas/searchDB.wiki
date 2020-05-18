@@ -235,7 +235,7 @@ Edit the server.xml file at <tomcat-installation-directory>/conf/server.xml, in 
 
                address="0.0.0.0"
 
-               port="8009"`
+               port="8009"
 
                secretRequired="false"
 
