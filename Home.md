@@ -6,7 +6,6 @@ sudo apt-get update
 sudo apt-get install mysql-server
 If prompted for password enter “Passw0rd” as the password for user ID “root”
 Enable MySQL service to start at system reboot:
-
 `$ sudo systemctl restart mysql`
 ### Enable access to MySQL from remote servers: 
 By default the MySQL installation allow connection to the MySQL server from the localhost only. But we need to connect to this server remotely. To enable that, edit the MySQL configuration file /etc/mysql/mysql.conf.d as following:
