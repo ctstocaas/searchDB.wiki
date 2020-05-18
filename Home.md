@@ -27,45 +27,36 @@ Login to MySQL
 
 Run following SQL commands on mysql prompt:
 
-`mysql> create database MyNewDatabase;`
+```
+mysql> create database MyNewDatabase;
+use MyNewDatabase;
+grant all on *.* to root@'%'  identified by 'Passw0rd';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%';
+ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'Passw0rd';
+DROP TABLE IF EXISTS Counselor;
+DROP TABLE IF EXISTS Subject;
+```
 
-`use MyNewDatabase;`
+```
+CREATE TABLE Counselor (
+       counselor_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+       first_name VARCHAR (50),
+       nick_name VARCHAR (50),
+       last_name VARCHAR (50),
+       telephone VARCHAR (25),
+       email VARCHAR (50),
+       member_since DATE DEFAULT '1970-01-01',
+       PRIMARY KEY (counselor_id)
+);
 
-`grant all on *.* to root@'%'  identified by 'Passw0rd';`
-
-`GRANT ALL PRIVILEGES ON *.* TO 'root'@'%';`
-
-`ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'Passw0rd';`
-
-`DROP TABLE IF EXISTS Counselor;`
-
-`DROP TABLE IF EXISTS Subject;`
-
-`CREATE TABLE Counselor (`
-       `counselor_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,`
-       `first_name VARCHAR (50),`
-       `nick_name VARCHAR (50),`
-       `last_name VARCHAR (50),`
-       `telephone VARCHAR (25),`
-       `email VARCHAR (50),`
-       `member_since DATE DEFAULT '1970-01-01',`
-       `PRIMARY KEY (counselor_id)`
-`);`
-
-`CREATE TABLE Subject (`
-
-	`subject_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,`
-
-	`name VARCHAR (50),`
-
-	`description TEXT,`
-
-	`counselor_idfk SMALLINT UNSIGNED,`
-
-	`PRIMARY KEY (subject_id)`
-
-`);`
-
+CREATE TABLE Subject (
+	subject_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+	name VARCHAR (50),
+	description TEXT,
+	counselor_idfk SMALLINT UNSIGNED,
+	PRIMARY KEY (subject_id)
+);
+```
 Now the DB is ready to be used by the application. Make a note of MySQL server IP and port (default: 3306). Use these connection details in application context.xml file when application is deployed on Tomcat.
 
 # Apache Installation
