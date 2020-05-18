@@ -140,7 +140,7 @@ Use curl to download the link that you copied from the Tomcat website:
 We will install Tomcat to the /opt/tomcat directory. Create the directory, then extract the archive to it with these commands:
 
 ```
-$ sudo mkdir /opt/tomcat`
+$ sudo mkdir /opt/tomcat
 $ sudo tar xzvf apache-tomcat-8*tar.gz -C /opt/tomcat --strip-components=1
 ```
 Next, we can set up the proper user permissions for our installation.
