@@ -64,15 +64,15 @@ CREATE TABLE Counselor (
 
 `CREATE TABLE Subject (`
 
-	`subject_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,`
+	subject_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
 
-	`name VARCHAR (50),`
+	name VARCHAR (50),
 
-	`description TEXT,`
+	description TEXT,
 
-	`counselor_idfk SMALLINT UNSIGNED,`
+	counselor_idfk SMALLINT UNSIGNED,
 
-	`PRIMARY KEY (subject_id)`
+	PRIMARY KEY (subject_id)
 
 `);`
 
@@ -83,33 +83,33 @@ Now the DB is ready to be used by the application. Make a note of MySQL server I
 
 ### Install apache on Ubuntu v16.04:
 
-`$ apt-get update && \`
+$ apt-get update && \
 
-    `apt-get install -yq \`
+    apt-get install -yq \
 
-        `apache2 && \`
+        apache2 && \
 
-    `apt-get clean && \`
+    apt-get clean && \
 
-    `rm -rf /var/lib/apt/lists/*`
+    rm -rf /var/lib/apt/lists/*
 
 Enable the service to auto start at system reboot:
 
-	$ `sudo systemctl enable apache2`
+	$ sudo systemctl enable apache2
 
 ## Step 2: Install Tomcat connector (mod_jk)
 
 ### Install mod_jk Tomcat connector on Ubuntu v16.04:
 
-$ `apt-get update && \`
+$ apt-get update && \
 
-    `apt-get install -yq \`
+    apt-get install -yq \
 
-        `libapache2-mod-jk && \`
+    libapache2-mod-jk && \
 
-    `apt-get clean && \`
+    apt-get clean && \
 
-    `rm -rf /var/lib/apt/lists/*`
+    rm -rf /var/lib/apt/lists/*
 
 
 ## Step 3: Configure Apache and mod_jk
@@ -121,11 +121,11 @@ Edit this property worker.router.host=192.0.1.6 in the file to IP address of the
  
 Restart apache webserver:
 
-        `$ sudo systemctl restart apache2`
+        $ sudo systemctl restart apache2
 
 Verify whether its started successfully:
 
-	`$ sudo systemctl status apache2`
+	$ sudo systemctl status apache2
 
  
 # Tomcat Installation
@@ -276,15 +276,15 @@ Edit the server.xml file at <tomcat-installation-directory>/conf/server.xml, in 
 
 `    <!-- Define an AJP 1.3 Connector on port 8009 -->`
 
-    `<Connector protocol="AJP/1.3"`
+    <Connector protocol="AJP/1.3"
 
-               `address="0.0.0.0"`
+               address="0.0.0.0"
 
-               `port="8009"`
+               port="8009"`
 
-               `secretRequired="false"`
+               secretRequired="false"
 
-               `redirectPort="8443" />`
+               redirectPort="8443" />
 
 Restart Tomcat: 
 
