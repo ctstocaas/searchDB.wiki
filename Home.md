@@ -41,25 +41,25 @@ Run following SQL commands on mysql prompt:
 
 `DROP TABLE IF EXISTS Subject;`
 
-`CREATE TABLE Counselor (`
+`CREATE TABLE Counselor (
 
-       `counselor_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,`
+       counselor_id SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
 
-       `first_name VARCHAR (50),`
+       first_name VARCHAR (50),
 
-       `nick_name VARCHAR (50),`
+       nick_name VARCHAR (50),
 
-       `last_name VARCHAR (50),`
+       last_name VARCHAR (50),
 
-       `telephone VARCHAR (25),`
+       telephone VARCHAR (25),
 
-       `email VARCHAR (50),`
+       email VARCHAR (50),
 
-       `member_since DATE DEFAULT '1970-01-01',`
+       member_since DATE DEFAULT '1970-01-01',
 
-       `PRIMARY KEY (counselor_id)`
+       PRIMARY KEY (counselor_id)
 
-`);`
+);`
 
 
 `CREATE TABLE Subject (`
