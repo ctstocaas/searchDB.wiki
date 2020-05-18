@@ -22,6 +22,7 @@ Login to MySQL server
 Login to MySQL
 
 `$ mysql –p –u root`
+
 `$ Enter Password: ***** (Passw0rd)`
 
 Run following SQL commands on mysql prompt:
